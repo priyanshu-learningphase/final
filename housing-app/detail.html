@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Detail – LivEra</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+  <nav class="ha-nav">
+    <div class="ha-nav-inner">
+      <a href="index.html" class="ha-logo"><i class="fas fa-building"></i> LivEra</a>
+      <div class="ha-nav-links">
+        <a href="index.html">Home</a><a href="map.html">Map</a><a href="listings.html">Listings</a><a href="compare.html">Compare</a><a href="saved.html">Saved</a>
+      </div>
+      <button class="ha-hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+  <div class="ha-mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a><a href="map.html">Map</a><a href="listings.html">Listings</a><a href="compare.html">Compare</a><a href="saved.html">Saved</a>
+  </div>
+
+  <div class="ha-detail" id="detailPage"></div>
+
+  <footer class="ha-footer">
+    <div class="ha-footer-bottom">&copy; 2026 LivEra. All rights reserved.</div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const propId = parseInt(urlParams.get('id'));
+    const prop = PROPERTIES.find(p => p.id === propId);
+
+    if (!prop) {
+      document.getElementById('detailPage').innerHTML = `
+        <div style="text-align:center;padding:120px 20px;">
+          <i class="fas fa-house-circle-exclamation" style="font-size:3rem;color:var(--gray-300);margin-bottom:16px;display:block;"></i>
+          <h2 style="color:var(--gray-700);margin-bottom:8px;">Property Not Found</h2>
+          <p style="color:var(--gray-500);margin-bottom:24px;">The listing you're looking for doesn't exist.</p>
+          <a href="listings.html" class="ha-btn ha-btn-primary" style="display:inline-flex;">Browse All Listings</a>
+        </div>`;
+    } else {
+      document.title = prop.title + ' – LivEra';
+
+      const amenityIcons = {
+        'WiFi': 'fa-wifi', 'AC': 'fa-snowflake', 'Parking': 'fa-car', 'Gym': 'fa-dumbbell',
+        'Pool': 'fa-person-swimming', 'Security': 'fa-shield-halved', 'Power Backup': 'fa-bolt',
+        'Water Supply': 'fa-droplet', 'Meals': 'fa-utensils', 'Laundry': 'fa-shirt',
+        'Garden': 'fa-tree', 'CCTV': 'fa-video', 'Hot Water': 'fa-fire',
+        'Balcony': 'fa-door-open', 'Study Desk': 'fa-laptop', 'Study Room': 'fa-book',
+        'Clubhouse': 'fa-building', 'Rooftop': 'fa-cloud', 'Terrace': 'fa-sun',
+        'BBQ Area': 'fa-fire-burner', 'Kitchen': 'fa-kitchen-set', 'Common Area': 'fa-couch',
+        'Events': 'fa-calendar-days', 'Concierge': 'fa-bell-concierge', 'Playground': 'fa-child',
+        'Bus Stop Nearby': 'fa-bus'
+      };
+
+      const similar = PROPERTIES.filter(p => p.id !== prop.id && p.locality === prop.locality).slice(0, 3);
+
+      document.getElementById('detailPage').innerHTML = `
+        <!-- Gallery -->
+        <div class="ha-detail-gallery">
+          ${prop.images.map(img => `<img src="${img}" alt="${prop.title}">`).join('')}
+          ${prop.images.length < 3 ? `<img src="${prop.images[0]}" alt="${prop.title}" style="filter:brightness(0.7)">` : ''}
+          ${prop.images.length < 4 ? `<img src="${prop.images[0]}" alt="${prop.title}" style="filter:brightness(0.6)">` : ''}
+        </div>
+
+        <div class="ha-detail-content">
+          <!-- Main -->
+          <div class="ha-detail-main">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span class="ha-prop-badge ${prop.priceTier}" style="position:static;">${getPriceTierLabel(prop.priceTier)}</span>
+              ${prop.verified ? '<span class="ha-prop-verified" style="position:static;"><i class="fas fa-check-circle"></i> Verified</span>' : ''}
+            </div>
+            <h1 class="ha-detail-title">${prop.title}</h1>
+            <div class="ha-detail-loc"><i class="fas fa-location-dot"></i> ${prop.locality}, Pune · ${prop.distance} km from Loni Kalbhor</div>
+
+            <div class="ha-detail-quick">
+              <div class="ha-detail-quick-item"><i class="fas fa-bed"></i><div class="ha-detail-quick-val">${prop.type}</div><div class="ha-detail-quick-label">Type</div></div>
+              <div class="ha-detail-quick-item"><i class="fas fa-bath"></i><div class="ha-detail-quick-val">${prop.baths}</div><div class="ha-detail-quick-label">Bathrooms</div></div>
+              <div class="ha-detail-quick-item"><i class="fas fa-ruler-combined"></i><div class="ha-detail-quick-val">${prop.sqft}</div><div class="ha-detail-quick-label">Sq. Ft.</div></div>
+              <div class="ha-detail-quick-item"><i class="fas fa-star" style="color:var(--yellow);"></i><div class="ha-detail-quick-val">${prop.rating}</div><div class="ha-detail-quick-label">Rating</div></div>
+              <div class="ha-detail-quick-item"><i class="fas fa-${prop.gender === 'Male' ? 'mars' : prop.gender === 'Female' ? 'venus' : 'users'}"></i><div class="ha-detail-quick-val">${prop.gender}</div><div class="ha-detail-quick-label">Gender</div></div>
+            </div>
+
+            <div class="ha-detail-section">
+              <h3>About this Property</h3>
+              <p class="ha-detail-desc">${prop.description}</p>
+            </div>
+
+            <div class="ha-detail-section">
+              <h3>Amenities</h3>
+              <div class="ha-detail-amenities-grid">
+                ${prop.amenities.map(a => `
+                  <div class="ha-detail-amenity-item">
+                    <i class="fas ${amenityIcons[a] || 'fa-check'}"></i> ${a}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="ha-detail-section">
+              <h3>Key Features</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${prop.furnished ? '<span class="ha-prop-amenity" style="font-size:0.8rem;padding:6px 14px;">✓ Furnished</span>' : '<span class="ha-prop-amenity" style="font-size:0.8rem;padding:6px 14px;background:var(--gray-100);color:var(--gray-500);">✗ Unfurnished</span>'}
+                ${prop.ac ? '<span class="ha-prop-amenity" style="font-size:0.8rem;padding:6px 14px;">✓ AC</span>' : ''}
+                ${prop.wifi ? '<span class="ha-prop-amenity" style="font-size:0.8rem;padding:6px 14px;">✓ WiFi</span>' : ''}
+                ${prop.bathroom ? '<span class="ha-prop-amenity" style="font-size:0.8rem;padding:6px 14px;">✓ Attached Bathroom</span>' : '<span class="ha-prop-amenity" style="font-size:0.8rem;padding:6px 14px;background:var(--gray-100);color:var(--gray-500);">Shared Bathroom</span>'}
+              </div>
+            </div>
+
+            <div class="ha-detail-section">
+              <h3>Nearby Places</h3>
+              <div class="ha-detail-nearby">
+                ${prop.nearbyPlaces.map(p => `<div class="ha-detail-nearby-item"><i class="fas fa-map-pin"></i> ${p}</div>`).join('')}
+              </div>
+            </div>
+
+            <div class="ha-detail-section">
+              <h3>Location</h3>
+              <div class="ha-detail-map" id="detailMap"></div>
+            </div>
+
+            ${similar.length > 0 ? `
+            <div class="ha-detail-section">
+              <h3>Similar in ${prop.locality}</h3>
+              <div class="ha-listing-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+                ${similar.map(renderPropertyCard).join('')}
+              </div>
+            </div>` : ''}
+          </div>
+
+          <!-- Sidebar -->
+          <div class="ha-detail-sidebar">
+            <div class="ha-detail-sidebar-card">
+              <div class="ha-detail-sidebar-price">₹${prop.price.toLocaleString()} <span>/month</span></div>
+              <div style="font-size:0.85rem;color:var(--gray-500);margin-top:4px;">Security Deposit: ₹${(prop.price * 2).toLocaleString()}</div>
+
+              <div class="ha-detail-sidebar-landlord">
+                <i class="fas fa-user avatar"></i>
+                <div class="ha-detail-sidebar-landlord-info">
+                  <h4>${prop.landlord.name}</h4>
+                  <p>${prop.landlord.phone}</p>
+                </div>
+              </div>
+
+              <button class="ha-detail-sidebar-btn primary" onclick="alert('Contacting ${prop.landlord.name}...')"><i class="fas fa-phone"></i> Contact Landlord</button>
+              <button class="ha-detail-sidebar-btn outline" onclick="alert('Scheduling visit for ${prop.title}')"><i class="fas fa-calendar"></i> Schedule Visit</button>
+              <button class="ha-detail-sidebar-btn outline" onclick="toggleSaved(${prop.id}); this.innerHTML = isSaved(${prop.id}) ? '<i class=\\'fas fa-heart\\'></i> Saved' : '<i class=\\'far fa-heart\\'></i> Save Listing'">
+                ${isSaved(prop.id) ? '<i class="fas fa-heart"></i> Saved' : '<i class="far fa-heart"></i> Save Listing'}
+              </button>
+              <button class="ha-detail-sidebar-btn outline" onclick="toggleCompare(${prop.id})"><i class="fas fa-plus"></i> Add to Compare</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Init mini map
+      setTimeout(() => {
+        const detailMap = L.map('detailMap').setView([prop.lat, prop.lng], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OSM', maxZoom: 18 }).addTo(detailMap);
+        L.marker([prop.lat, prop.lng]).addTo(detailMap).bindPopup(`<b>${prop.title}</b><br>${prop.locality}`).openPopup();
+        L.marker([18.4486, 73.9704]).addTo(detailMap).bindPopup('<b>Loni Kalbhor</b>');
+      }, 100);
+    }
+  </script>
+</body>
+</html>
+

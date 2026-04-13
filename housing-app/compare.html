@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Properties – LivEra</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <nav class="ha-nav">
+    <div class="ha-nav-inner">
+      <a href="index.html" class="ha-logo"><i class="fas fa-building"></i> LivEra</a>
+      <div class="ha-nav-links">
+        <a href="index.html">Home</a><a href="map.html">Map</a><a href="listings.html">Listings</a><a href="compare.html" class="active">Compare</a><a href="saved.html">Saved</a>
+      </div>
+      <button class="ha-hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+  <div class="ha-mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a><a href="map.html">Map</a><a href="listings.html">Listings</a><a href="compare.html">Compare</a><a href="saved.html">Saved</a>
+  </div>
+
+  <section class="ha-compare">
+    <div class="ha-section-inner">
+      <div class="ha-section-header">
+        <h2>Compare Properties</h2>
+        <p>Side-by-side comparison of your selected properties (max 3).</p>
+      </div>
+      <div id="compareContent"></div>
+    </div>
+  </section>
+
+  <footer class="ha-footer">
+    <div class="ha-footer-bottom">&copy; 2026 LivEra. All rights reserved.</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderCompare() {
+      const ids = getCompare();
+      const el = document.getElementById('compareContent');
+
+      if (ids.length === 0) {
+        el.innerHTML = `
+          <div class="ha-compare-empty">
+            <i class="fas fa-columns"></i>
+            <h3 style="color:var(--gray-700);margin-bottom:8px;">No Properties Selected</h3>
+            <p style="color:var(--gray-500);margin-bottom:24px;">Go to listings and click the <strong>+</strong> button to add properties for comparison.</p>
+            <a href="listings.html" class="ha-btn ha-btn-primary" style="display:inline-flex;">Browse Listings</a>
+          </div>`;
+        return;
+      }
+
+      const props = ids.map(id => PROPERTIES.find(p => p.id === id)).filter(Boolean);
+      const rows = [
+        { label: 'Property', key: 'image' },
+        { label: 'Price', key: 'price' },
+        { label: 'Locality', key: 'locality' },
+        { label: 'Type', key: 'type' },
+        { label: 'Distance', key: 'distance' },
+        { label: 'Area', key: 'sqft' },
+        { label: 'Rating', key: 'rating' },
+        { label: 'Furnished', key: 'furnished' },
+        { label: 'AC', key: 'ac' },
+        { label: 'WiFi', key: 'wifi' },
+        { label: 'Attached Bath', key: 'bathroom' },
+        { label: 'Verified', key: 'verified' },
+        { label: 'Amenities', key: 'amenities' },
+      ];
+
+      function cellVal(prop, key) {
+        switch(key) {
+          case 'image': return `<div class="ha-compare-prop-header"><img src="${prop.images[0]}" alt="${prop.title}"><strong>${prop.title}</strong><button onclick="removeCompare(${prop.id}); renderCompare();" style="color:var(--red);font-size:0.8rem;background:none;border:none;cursor:pointer;"><i class="fas fa-trash"></i> Remove</button></div>`;
+          case 'price': return `<strong style="color:var(--blue);">₹${prop.price.toLocaleString()}</strong>/month`;
+          case 'distance': return prop.distance + ' km';
+          case 'sqft': return prop.sqft + ' sqft';
+          case 'rating': return `${renderStars(prop.rating)} ${prop.rating}`;
+          case 'furnished': case 'ac': case 'wifi': case 'bathroom': case 'verified':
+            return prop[key] ? '<i class="fas fa-check-circle" style="color:var(--green);"></i> Yes' : '<i class="fas fa-times-circle" style="color:var(--red);"></i> No';
+          case 'amenities': return prop.amenities.map(a => `<span class="ha-prop-amenity">${a}</span>`).join(' ');
+          default: return prop[key] || '—';
+        }
+      }
+
+      el.innerHTML = `
+        <div style="overflow-x:auto;">
+          <table class="ha-compare-table">
+            ${rows.map(row => `
+              <tr>
+                <th>${row.label}</th>
+                ${props.map(p => `<td>${cellVal(p, row.key)}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </table>
+        </div>
+      `;
+    }
+
+    renderCompare();
+  </script>
+</body>
+</html>
+

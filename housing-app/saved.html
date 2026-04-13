@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Listings – LivEra</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <nav class="ha-nav">
+    <div class="ha-nav-inner">
+      <a href="index.html" class="ha-logo"><i class="fas fa-building"></i> LivEra</a>
+      <div class="ha-nav-links">
+        <a href="index.html">Home</a><a href="map.html">Map</a><a href="listings.html">Listings</a><a href="compare.html">Compare</a><a href="saved.html" class="active">Saved</a>
+      </div>
+      <button class="ha-hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+  <div class="ha-mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a><a href="map.html">Map</a><a href="listings.html">Listings</a><a href="compare.html">Compare</a><a href="saved.html">Saved</a>
+  </div>
+
+  <section class="ha-saved">
+    <div class="ha-section-inner">
+      <div class="ha-section-header">
+        <h2>Saved Listings</h2>
+        <p>Your shortlisted properties for quick access.</p>
+      </div>
+      <div id="savedContent"></div>
+    </div>
+  </section>
+
+  <footer class="ha-footer">
+    <div class="ha-footer-bottom">&copy; 2026 LivEra. All rights reserved.</div>
+  </footer>
+
+  <div class="ha-compare-bar" id="compareBar">
+    <div class="ha-compare-bar-items" id="compareBarItems"></div>
+    <button class="ha-compare-bar-btn" onclick="window.location.href='compare.html'"><i class="fas fa-columns"></i> Compare Now</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderSaved() {
+      const ids = getSaved();
+      const el = document.getElementById('savedContent');
+
+      if (ids.length === 0) {
+        el.innerHTML = `
+          <div class="ha-compare-empty">
+            <i class="fas fa-heart"></i>
+            <h3 style="color:var(--gray-700);margin-bottom:8px;">No Saved Listings</h3>
+            <p style="color:var(--gray-500);margin-bottom:24px;">Click the <strong>♥</strong> icon on any property card to save it here for later.</p>
+            <a href="listings.html" class="ha-btn ha-btn-primary" style="display:inline-flex;">Browse Listings</a>
+          </div>`;
+        return;
+      }
+
+      const props = ids.map(id => PROPERTIES.find(p => p.id === id)).filter(Boolean);
+      el.innerHTML = `<div class="ha-listing-grid">${props.map(renderPropertyCard).join('')}</div>`;
+      setTimeout(initScrollAnimations, 50);
+    }
+
+    renderSaved();
+    updateCompareBar();
+  </script>
+</body>
+</html>
+

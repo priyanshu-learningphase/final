@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Listings – LivEra</title>
+  <meta name="description" content="Browse all student housing listings near Loni Kalbhor with smart filters.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <nav class="ha-nav">
+    <div class="ha-nav-inner">
+      <a href="index.html" class="ha-logo"><i class="fas fa-building"></i> LivEra</a>
+      <div class="ha-nav-links">
+        <a href="index.html">Home</a><a href="map.html">Map</a><a href="listings.html" class="active">Listings</a><a href="compare.html">Compare</a><a href="saved.html">Saved</a>
+      </div>
+      <button class="ha-hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+  <div class="ha-mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a><a href="map.html">Map</a><a href="listings.html">Listings</a><a href="compare.html">Compare</a><a href="saved.html">Saved</a>
+  </div>
+
+  <section class="ha-listings" style="padding-top: 100px;">
+    <div class="ha-section-inner">
+      <div class="ha-section-header">
+        <h2>All Housing Listings</h2>
+        <p id="listingCount">Showing 20 properties near Loni Kalbhor</p>
+      </div>
+
+      <!-- Filters Row -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap:12px; margin-bottom: 24px; padding: 20px; background: var(--gray-50); border-radius: var(--radius-md);">
+        <div class="ha-search-field">
+          <label>Locality</label>
+          <select id="fLocality"><option value="">All</option></select>
+        </div>
+        <div class="ha-search-field">
+          <label>Room Type</label>
+          <select id="fType"><option value="">All Types</option><option>1 RK</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>PG</option><option>Hostel</option><option>Co-Living</option></select>
+        </div>
+        <div class="ha-search-field">
+          <label>Max Rent</label>
+          <select id="fPrice"><option value="">Any</option><option value="5000">Under ₹5k</option><option value="10000">Under ₹10k</option><option value="15000">Under ₹15k</option><option value="20000">Under ₹20k</option></select>
+        </div>
+        <div class="ha-search-field">
+          <label>Max Distance</label>
+          <select id="fDist"><option value="">Any</option><option value="2">2 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="15">15 km</option></select>
+        </div>
+        <div class="ha-search-field">
+          <label>Sort By</label>
+          <select id="fSort"><option value="rating">Top Rated</option><option value="price-asc">Price: Low → High</option><option value="price-desc">Price: High → Low</option><option value="distance">Nearest First</option></select>
+        </div>
+        <div class="ha-search-field" style="display:flex;align-items:flex-end;">
+          <button class="ha-btn ha-btn-primary" style="width:100%;padding:10px;" onclick="applyListingFilters()"><i class="fas fa-filter"></i> Apply</button>
+        </div>
+      </div>
+
+      <div class="ha-listing-grid" id="listingGrid"></div>
+      <div class="ha-pagination" id="listingPagination"></div>
+    </div>
+  </section>
+
+  <footer class="ha-footer">
+    <div class="ha-footer-bottom">&copy; 2026 LivEra. All rights reserved.</div>
+  </footer>
+
+  <div class="ha-compare-bar" id="compareBar">
+    <div class="ha-compare-bar-items" id="compareBarItems"></div>
+    <button class="ha-compare-bar-btn" onclick="window.location.href='compare.html'"><i class="fas fa-columns"></i> Compare Now</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const PER_PAGE = 9;
+    let currentPage = 1;
+    let filteredProps = [...PROPERTIES];
+
+    // Populate locality dropdown
+    const locSelect = document.getElementById('fLocality');
+    LOCALITIES.forEach(l => {
+      const opt = document.createElement('option');
+      opt.value = l.name; opt.textContent = l.name;
+      locSelect.appendChild(opt);
+    });
+
+    // Read URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('locality')) document.getElementById('fLocality').value = urlParams.get('locality');
+    if (urlParams.get('type')) document.getElementById('fType').value = urlParams.get('type');
+    if (urlParams.get('price')) {
+      const p = urlParams.get('price');
+      if (p.includes('-')) document.getElementById('fPrice').value = p.split('-')[1];
+    }
+    if (urlParams.get('distance')) document.getElementById('fDist').value = urlParams.get('distance');
+
+    function applyListingFilters() {
+      const locality = document.getElementById('fLocality').value;
+      const type = document.getElementById('fType').value;
+      const maxPrice = document.getElementById('fPrice').value;
+      const maxDist = document.getElementById('fDist').value;
+      const sort = document.getElementById('fSort').value;
+
+      filteredProps = PROPERTIES.filter(p => {
+        if (locality && p.locality !== locality) return false;
+        if (type && p.type !== type) return false;
+        if (maxPrice && p.price > parseInt(maxPrice)) return false;
+        if (maxDist && p.distance > parseInt(maxDist)) return false;
+        return true;
+      });
+
+      // Sort
+      switch(sort) {
+        case 'price-asc': filteredProps.sort((a,b) => a.price - b.price); break;
+        case 'price-desc': filteredProps.sort((a,b) => b.price - a.price); break;
+        case 'distance': filteredProps.sort((a,b) => a.distance - b.distance); break;
+        case 'rating': filteredProps.sort((a,b) => b.rating - a.rating); break;
+      }
+
+      currentPage = 1;
+      renderPage();
+    }
+
+    function renderPage() {
+      const grid = document.getElementById('listingGrid');
+      const start = (currentPage - 1) * PER_PAGE;
+      const pageProps = filteredProps.slice(start, start + PER_PAGE);
+      grid.innerHTML = pageProps.length > 0 ? pageProps.map(renderPropertyCard).join('') : '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--gray-400);"><i class="fas fa-search" style="font-size:2rem;margin-bottom:12px;display:block;"></i>No properties match your filters.</div>';
+      document.getElementById('listingCount').textContent = `Showing ${filteredProps.length} properties`;
+
+      // Pagination
+      const totalPages = Math.ceil(filteredProps.length / PER_PAGE);
+      const pagEl = document.getElementById('listingPagination');
+      let pagHTML = '';
+      for (let i = 1; i <= totalPages; i++) {
+        pagHTML += `<button class="ha-page-btn ${i === currentPage ? 'active' : ''}" onclick="currentPage=${i}; renderPage(); window.scrollTo({top:200,behavior:'smooth'});">${i}</button>`;
+      }
+      pagEl.innerHTML = pagHTML;
+
+      setTimeout(initScrollAnimations, 50);
+    }
+
+    applyListingFilters();
+  </script>
+</body>
+</html>
+

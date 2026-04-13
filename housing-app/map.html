@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Map – LivEra</title>
+  <meta name="description" content="Explore student housing on an interactive map. Color-coded pins show affordable, mid-range, and premium options.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    .leaflet-popup-content-wrapper { border-radius: 12px; padding: 0; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    .leaflet-popup-content { margin: 0; min-width: 240px; }
+    .map-popup-img { width: 100%; height: 120px; object-fit: cover; }
+    .map-popup-body { padding: 14px; }
+    .map-popup-price { font-weight: 800; font-size: 1.1rem; color: #111827; }
+    .map-popup-price span { font-weight: 400; font-size: 0.8rem; color: #9CA3AF; }
+    .map-popup-title { font-weight: 600; font-size: 0.85rem; margin: 4px 0; color: #374151; }
+    .map-popup-loc { font-size: 0.8rem; color: #6B7280; margin-bottom: 8px; }
+    .map-popup-details { display: flex; gap: 10px; font-size: 0.75rem; color: #6B7280; margin-bottom: 10px; }
+    .map-popup-btn { display: block; text-align: center; padding: 8px; background: var(--color-accent); color: white; border-radius: 6px; font-weight: 600; font-size: 0.82rem; text-decoration: none; }
+    .map-popup-btn:hover { background: #1D4ED8; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="ha-nav">
+    <div class="ha-nav-inner">
+      <a href="index.html" class="ha-logo"><i class="fas fa-building"></i> LivEra</a>
+      <div class="ha-nav-links">
+        <a href="index.html">Home</a>
+        <a href="map.html" class="active">Map</a>
+        <a href="listings.html">Listings</a>
+        <a href="compare.html">Compare</a>
+        <a href="saved.html">Saved</a>
+      </div>
+      <button class="ha-hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+  <div class="ha-mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a><a href="map.html">Map</a><a href="listings.html">Listings</a><a href="compare.html">Compare</a><a href="saved.html">Saved</a>
+  </div>
+
+  <!-- MAP PAGE -->
+  <div class="ha-map-page">
+    <!-- Sidebar Filters -->
+    <div class="ha-map-sidebar">
+      <h2><i class="fas fa-sliders-h" style="color: var(--blue); margin-right: 8px;"></i>Filters</h2>
+
+      <div class="ha-filter-group">
+        <span class="ha-filter-label">Price Range</span>
+        <input type="range" class="ha-filter-range" id="mapPriceRange" min="0" max="30000" step="500" value="30000">
+        <div class="ha-filter-val"><span>₹0</span><span id="mapPriceVal">₹30,000</span></div>
+      </div>
+
+      <div class="ha-filter-group">
+        <span class="ha-filter-label">Max Distance (km)</span>
+        <input type="range" class="ha-filter-range" id="mapDistRange" min="0" max="20" step="1" value="20">
+        <div class="ha-filter-val"><span>0 km</span><span id="mapDistVal">20 km</span></div>
+      </div>
+
+      <div class="ha-filter-group">
+        <span class="ha-filter-label">Room Type</span>
+        <div class="ha-filter-chips" id="mapTypeChips">
+          <span class="ha-filter-chip active" data-val="">All</span>
+          <span class="ha-filter-chip" data-val="1 RK">1 RK</span>
+          <span class="ha-filter-chip" data-val="1 BHK">1 BHK</span>
+          <span class="ha-filter-chip" data-val="2 BHK">2 BHK</span>
+          <span class="ha-filter-chip" data-val="3 BHK">3 BHK</span>
+          <span class="ha-filter-chip" data-val="PG">PG</span>
+          <span class="ha-filter-chip" data-val="Hostel">Hostel</span>
+          <span class="ha-filter-chip" data-val="Co-Living">Co-Living</span>
+        </div>
+      </div>
+
+      <div class="ha-filter-group">
+        <div class="ha-filter-toggle">
+          <span class="ha-filter-toggle-label">Verified Only</span>
+          <div class="ha-toggle" id="mapVerifiedToggle" onclick="this.classList.toggle('active'); applyMapFilters()"></div>
+        </div>
+        <div class="ha-filter-toggle">
+          <span class="ha-filter-toggle-label">Furnished</span>
+          <div class="ha-toggle" id="mapFurnishedToggle" onclick="this.classList.toggle('active'); applyMapFilters()"></div>
+        </div>
+        <div class="ha-filter-toggle">
+          <span class="ha-filter-toggle-label">WiFi Available</span>
+          <div class="ha-toggle" id="mapWifiToggle" onclick="this.classList.toggle('active'); applyMapFilters()"></div>
+        </div>
+        <div class="ha-filter-toggle">
+          <span class="ha-filter-toggle-label">AC</span>
+          <div class="ha-toggle" id="mapAcToggle" onclick="this.classList.toggle('active'); applyMapFilters()"></div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <span class="ha-filter-label">Results</span>
+        <div id="mapResultCount" style="font-size: 0.9rem; color: var(--gray-600); font-weight: 600;">20 properties found</div>
+      </div>
+
+      <!-- Mobile List -->
+      <div class="ha-map-list" id="mapList"></div>
+    </div>
+
+    <!-- Map -->
+    <div class="ha-map-container">
+      <div id="housingMap"></div>
+      <div class="ha-map-legend">
+        <h4>Price Indicators</h4>
+        <div class="ha-legend-item"><span class="ha-legend-dot" style="background:#EF4444;"></span> Premium (₹15k+)</div>
+        <div class="ha-legend-item"><span class="ha-legend-dot" style="background:var(--color-accent);"></span> Mid-Range (₹8k–₹15k)</div>
+        <div class="ha-legend-item"><span class="ha-legend-dot" style="background:#22C55E;"></span> Affordable (&lt;₹8k)</div>
+        <div class="ha-legend-item"><span class="ha-legend-dot" style="background:var(--color-accent);"></span> Loni Kalbhor Campus</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ha-compare-bar" id="compareBar">
+    <div class="ha-compare-bar-items" id="compareBarItems"></div>
+    <button class="ha-compare-bar-btn" onclick="window.location.href='compare.html'"><i class="fas fa-columns"></i> Compare Now</button>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // ===== MAP INITIALIZATION =====
+    const map = L.map('housingMap').setView([18.4486, 73.9704], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors', maxZoom: 18
+    }).addTo(map);
+
+    // Loni Kalbhor Campus marker
+    const campusIcon = L.divIcon({
+      className: 'custom-marker',
+      html: `<div style="width:40px;height:40px;background:var(--color-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;box-shadow:0 4px 12px rgba(37,99,235,0.4);border:3px solid white;"><i class="fas fa-university"></i></div>`,
+      iconSize: [40, 40], iconAnchor: [20, 20]
+    });
+    L.marker([18.4486, 73.9704], { icon: campusIcon })
+      .addTo(map)
+      .bindPopup('<div style="padding:10px;text-align:center;font-weight:700;color:var(--color-accent);">Loni Kalbhor</div>');
+
+    let markers = [];
+
+    function createMarkerIcon(tier) {
+      const color = getPriceTierColor(tier);
+      return L.divIcon({
+        className: 'custom-marker',
+        html: `<div style="width:28px;height:28px;background:${color};border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;box-shadow:0 3px 8px ${color}66;border:2px solid white;cursor:pointer;transition:transform 0.2s;"><i class="fas fa-home"></i></div>`,
+        iconSize: [28, 28], iconAnchor: [14, 14]
+      });
+    }
+
+    function addMarkers(properties) {
+      markers.forEach(m => map.removeLayer(m));
+      markers = [];
+      const listEl = document.getElementById('mapList');
+      let listHTML = '';
+
+      properties.forEach(prop => {
+        const icon = createMarkerIcon(prop.priceTier);
+        const marker = L.marker([prop.lat, prop.lng], { icon })
+          .addTo(map)
+          .bindPopup(`
+            <img class="map-popup-img" src="${prop.images[0]}" alt="${prop.title}">
+            <div class="map-popup-body">
+              <div class="map-popup-price">₹${prop.price.toLocaleString()} <span>/month</span></div>
+              <div class="map-popup-title">${prop.title}</div>
+              <div class="map-popup-loc"><i class="fas fa-location-dot"></i> ${prop.locality} · ${prop.distance} km</div>
+              <div class="map-popup-details">
+                <span><i class="fas fa-bed"></i> ${prop.type}</span>
+                <span><i class="fas fa-ruler-combined"></i> ${prop.sqft} sqft</span>
+                <span><i class="fas fa-star" style="color:var(--color-accent);"></i> ${prop.rating}</span>
+              </div>
+              <a href="detail.html?id=${prop.id}" class="map-popup-btn">View Details</a>
+            </div>
+          `, { maxWidth: 280 });
+
+        marker.on('mouseover', function() { this.openPopup(); });
+        markers.push(marker);
+
+        listHTML += `
+          <div class="ha-map-list-card" onclick="map.setView([${prop.lat},${prop.lng}],16)">
+            <img src="${prop.images[0]}" alt="${prop.title}">
+            <div class="ha-map-list-info">
+              <h4>${prop.title}</h4>
+              <p>${prop.locality} · ${prop.distance} km</p>
+              <div class="ha-map-list-price">₹${prop.price.toLocaleString()}/mo</div>
+            </div>
+          </div>`;
+      });
+
+      if (listEl) listEl.innerHTML = listHTML || '<p style="color:#9CA3AF;text-align:center;padding:20px;">No properties match filters.</p>';
+      document.getElementById('mapResultCount').textContent = properties.length + ' properties found';
+    }
+
+    // ===== FILTERS =====
+    let selectedType = '';
+
+    document.querySelectorAll('#mapTypeChips .ha-filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#mapTypeChips .ha-filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        selectedType = chip.dataset.val;
+        applyMapFilters();
+      });
+    });
+
+    document.getElementById('mapPriceRange').addEventListener('input', function() {
+      document.getElementById('mapPriceVal').textContent = '₹' + parseInt(this.value).toLocaleString();
+      applyMapFilters();
+    });
+    document.getElementById('mapDistRange').addEventListener('input', function() {
+      document.getElementById('mapDistVal').textContent = this.value + ' km';
+      applyMapFilters();
+    });
+
+    function applyMapFilters() {
+      const maxPrice = parseInt(document.getElementById('mapPriceRange').value);
+      const maxDist = parseInt(document.getElementById('mapDistRange').value);
+      const verifiedOnly = document.getElementById('mapVerifiedToggle').classList.contains('active');
+      const furnishedOnly = document.getElementById('mapFurnishedToggle').classList.contains('active');
+      const wifiOnly = document.getElementById('mapWifiToggle').classList.contains('active');
+      const acOnly = document.getElementById('mapAcToggle').classList.contains('active');
+
+      const filtered = PROPERTIES.filter(p => {
+        if (p.price > maxPrice) return false;
+        if (p.distance > maxDist) return false;
+        if (selectedType && p.type !== selectedType) return false;
+        if (verifiedOnly && !p.verified) return false;
+        if (furnishedOnly && !p.furnished) return false;
+        if (wifiOnly && !p.wifi) return false;
+        if (acOnly && !p.ac) return false;
+        return true;
+      });
+
+      addMarkers(filtered);
+    }
+
+    // Initial load
+    addMarkers(PROPERTIES);
+  </script>
+</body>
+</html>
+
