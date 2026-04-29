@@ -66,17 +66,14 @@
     <!-- ===== TOP: HERO IMAGE GALLERY ===== -->
     <section class="pd-gallery-section pt-navbar">
         <div class="container pd-container">
-            <div class="pd-gallery-grid">
-                <div class="pd-gallery-main" id="galleryBtnMain">
-                    <img id="mainImg" src="assets/images/property-exterior.png" alt="Property Exterior">
+            <div class="pd-gallery-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="pd-gallery-main" id="galleryBtnMain" style="border-radius: 20px 0 0 20px;">
+                    <img id="mainImg" src="assets/images/property-exterior.png" alt="Property Main View">
                 </div>
-                <div class="pd-gallery-side">
-                    <div class="pd-gallery-item" id="galleryBtn1"><img id="sideImg1" src="assets/images/property-livingroom.png" alt="Living Room"></div>
-                    <div class="pd-gallery-item" id="galleryBtn2"><img id="sideImg2" src="assets/images/property-kitchen.png" alt="Kitchen"></div>
-                    <div class="pd-gallery-item" id="galleryBtn3"><img id="sideImg3" src="assets/images/property-bedroom.png" alt="Bedroom"></div>
-                    <div class="pd-gallery-item position-relative" id="galleryBtn4">
-                        <img id="sideImg4" src="assets/images/property-bathroom.png" alt="Bathroom">
-                        <button class="pd-view-all-btn"><i class="fas fa-th"></i> View All Photos</button>
+                <div class="pd-gallery-side" style="grid-template-columns: 1fr; grid-template-rows: 1fr;">
+                    <div class="pd-gallery-item position-relative" id="galleryBtn1" style="border-radius: 0 20px 20px 0;">
+                        <img id="sideImg1" src="assets/images/property-livingroom.png" alt="Property Interior">
+                        <button class="pd-view-all-btn"><i class="fas fa-th"></i> View Photos</button>
                     </div>
                 </div>
             </div>
@@ -270,12 +267,12 @@
                     <h4>Address</h4>
                     <ul>
                         <li><i class="fas fa-map-marker-alt"></i> Loni Kalbhor, Pune, Maharashtra</li>
-                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
-                        <li><i class="fas fa-envelope"></i> info@livera.com</li>
+                        <li><i class="fas fa-phone"></i> +91 7037261848</li>
+                        <li><i class="fas fa-envelope"></i> priyanshuu9819@gmail.com</li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom"><p>&copy; 2026 LivEra. All rights reserved.</p></div>
+            <div class="footer-bottom"><p>&copy; 2026 LivEra. All rights reserved. | <a href="privacy.html" style="color: var(--color-text-dim);">Privacy Policy</a> · <a href="terms.html" style="color: var(--color-text-dim);">Terms of Service</a></p></div>
         </div>
     </footer>
 
@@ -342,14 +339,16 @@
     // PROPERTY DATA (same as explore.html)
     // ═══════════════════════════════════════════════════
     const allProps=[
-      {id:0,title:'Modern 3BHK Apartment',location:'Loni Kalbhor, Pune',meta:'Loni Kalbhor · 1.2 km',price:'₹15,000',priceShort:'₹15k',deposit:'₹30,000',tier:'high',beds:'3 BHK',baths:'2 Bath',sqft:'1400 sqft',floor:'3rd Floor',furnished:'Fully Furnished',type:'Apartment',img:'images/property-exterior.png',fb:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop',tags:['Apartment','3 BHK'],lat:18.4545,lng:73.9880,amenities:['wifi','ac','parking'],desc1:'This modern 3BHK apartment offers spacious rooms with a premium finish. Each room has large windows for natural light and cross ventilation.',desc2:'Situated in the heart of Loni Kalbhor, just 1.2 km from Loni Kalbhor. Walking distance to grocery stores, cafes, and public transport.'},
-      {id:1,title:'Premium 2BHK Flat',location:'Hadapsar, Pune',meta:'Hadapsar · 3 km',price:'₹10,000',priceShort:'₹10k',deposit:'₹20,000',tier:'med',beds:'2 BHK',baths:'1 Bath',sqft:'1100 sqft',floor:'1st Floor',furnished:'Semi Furnished',type:'Flat',img:'images/property-livingroom.png',fb:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop',tags:['Flat','2 BHK'],lat:18.5018,lng:73.9348,amenities:['wifi','laundry'],desc1:'A premium 2BHK flat with a modern kitchen and spacious living area. The apartment is well-maintained and comes semi-furnished.',desc2:'Located in Hadapsar, 3 km from Loni Kalbhor, with excellent connectivity to Magarpatta IT Park and Pune-Solapur Highway.'},
-      {id:2,title:'Luxury 3BHK Villa',location:'Kharadi, Pune',meta:'Kharadi · 5 km',price:'₹18,000',priceShort:'₹18k',deposit:'₹36,000',tier:'high',beds:'3 BHK',baths:'3 Bath',sqft:'1800 sqft',floor:'Ground Floor',furnished:'Fully Furnished',type:'Villa',img:'images/property-kitchen.png',fb:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop',tags:['Villa','3 BHK'],lat:18.5520,lng:73.9468,amenities:['wifi','ac','pool'],desc1:'A luxury villa with a private garden, swimming pool access, and premium interiors. Perfect for those seeking an elevated lifestyle.',desc2:'Located in the upscale Kharadi neighborhood, 5 km from Loni Kalbhor. Close to EON IT Park and major shopping centers.'},
-      {id:3,title:'Cozy Studio PG',location:'Wagholi, Pune',meta:'Wagholi · 6 km',price:'₹8,500',priceShort:'₹8.5k',deposit:'₹17,000',tier:'low',beds:'1 BHK',baths:'1 Bath',sqft:'450 sqft',floor:'2nd Floor',furnished:'Fully Furnished',type:'PG',img:'images/property-bedroom.png',fb:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&h=400&fit=crop',tags:['PG','1 BHK'],lat:18.5805,lng:73.9765,amenities:['wifi','meals'],desc1:'A cozy and affordable PG room with home-cooked meals and a friendly community atmosphere. Perfect for students on a budget.',desc2:'Located in Wagholi, 6 km from Loni Kalbhor. The area offers affordable living with good infrastructure development.'},
-      {id:4,title:'Spacious 2BHK Near Station',location:'Loni Kalbhor, Pune',meta:'Loni Kalbhor · 0.8 km',price:'₹12,000',priceShort:'₹12k',deposit:'₹24,000',tier:'med',beds:'2 BHK',baths:'2 Bath',sqft:'1100 sqft',floor:'1st Floor',furnished:'Fully Furnished',type:'Flat',img:'images/property-livingroom.png',fb:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop',tags:['Flat','2 BHK'],lat:18.4510,lng:73.9925,amenities:['wifi','ac','laundry'],desc1:'Spacious 2BHK flat just 800 meters from Loni Kalbhor gate. Ideal for students who want to minimize commute time.',desc2:'Well-connected locality with multiple bus stops and auto-rickshaw stands nearby. D-Mart and local markets within walking distance.'},
-      {id:5,title:'Budget PG Hostel',location:'Loni Kalbhor, Pune',meta:'Loni Kalbhor · 1.5 km',price:'₹6,500',priceShort:'₹6.5k',deposit:'₹13,000',tier:'low',beds:'1 RK',baths:'Shared',sqft:'250 sqft',floor:'Ground Floor',furnished:'Basic',type:'PG',img:'images/property-bedroom.png',fb:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&h=400&fit=crop',tags:['PG','1 RK'],lat:18.4580,lng:73.9830,amenities:['wifi','meals'],desc1:'An affordable PG hostel with basic amenities, perfect for cost-conscious students. Includes breakfast and dinner.',desc2:'Walking distance from the main road with easy access to buses going to Loni Kalbhor area.'},
-      {id:6,title:'Premium Co-Living Space',location:'Loni Kalbhor, Pune',meta:'Loni Kalbhor · 2 km',price:'₹9,000',priceShort:'₹9k',deposit:'₹18,000',tier:'low',beds:'1 BHK',baths:'1 Bath',sqft:'500 sqft',floor:'3rd Floor',furnished:'Fully Furnished',type:'Co-living',img:'images/property-exterior.png',fb:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop',tags:['Co-living','1 BHK'],lat:18.4620,lng:73.9960,amenities:['wifi','meals','laundry'],desc1:'A modern co-living space with community events, high-speed internet, and daily meals included in the rent.',desc2:'Located 2 km from Loni Kalbhor with a vibrant community of students and young professionals.'},
-      {id:7,title:'Furnished Studio Flat',location:'Loni Kalbhor, Pune',meta:'Loni Kalbhor · 1 km',price:'₹11,000',priceShort:'₹11k',deposit:'₹22,000',tier:'med',beds:'1 BHK',baths:'1 Bath',sqft:'600 sqft',floor:'4th Floor',furnished:'Fully Furnished',type:'Flat',img:'images/property-kitchen.png',fb:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop',tags:['Flat','1 BHK'],lat:18.4490,lng:73.9870,amenities:['wifi','ac'],desc1:'A stylish furnished studio flat with modern interiors, perfect for individuals who value privacy and comfort.',desc2:'Just 1 km from Loni Kalbhor area with a beautiful view from the balcony. Building has elevator and 24/7 security.'},
+      {id:0,title:'Agastyas PG',location:'Loni Kalbhor, Pune',meta:'Pathare Wasti · 1.5 km',price:'₹8,500',priceShort:'₹8.5k',deposit:'₹17,000',tier:'low',beds:'1 RK',baths:'Shared',sqft:'300 sqft',floor:'Ground Floor',furnished:'Fully Furnished',type:'PG',img:'assets/listings/dx.jpeg',fb:'assets/listings/new1.jpeg',tags:['PG','1 RK'],lat:18.4620,lng:73.9885,amenities:['wifi','meals'],desc1:'Agastyas PG offers affordable shared rooms with home-cooked meals and a friendly community atmosphere. Perfect for students on a budget.',desc2:'Located in Pathare Wasti, 1.5 km from Loni Kalbhor. Easy access to campus and local amenities.'},
+      {id:1,title:'Zolo Noble',location:'Loni Kalbhor, Pune',meta:'Malimala Rd · 0.8 km',price:'₹10,500',priceShort:'₹10.5k',deposit:'₹21,000',tier:'med',beds:'1 BHK',baths:'1 Bath',sqft:'500 sqft',floor:'1st Floor',furnished:'Fully Furnished',type:'PG',img:'assets/listings/img1.jpeg',fb:'assets/listings/new2.jpeg',tags:['PG','1 BHK'],lat:18.4512,lng:73.9910,amenities:['wifi','meals','laundry'],desc1:'Zolo Noble is a premium PG with attached bathrooms, laundry facilities, and high-speed Wi-Fi included.',desc2:'Just 800 meters from Loni Kalbhor on Malimala Road. Well-connected to public transport.'},
+      {id:2,title:'H25 Premium Stay Boys PG',location:'Loni Kalbhor, Pune',meta:'Chintamani Park · 1.2 km',price:'₹9,500',priceShort:'₹9.5k',deposit:'₹19,000',tier:'low',beds:'1 BHK',baths:'1 Bath',sqft:'450 sqft',floor:'2nd Floor',furnished:'Fully Furnished',type:'Hostel',img:'assets/listings/jhb.jpeg',fb:'assets/listings/new3.jpeg',tags:['Hostel','1 BHK'],lat:18.4550,lng:73.9850,amenities:['wifi','parking'],desc1:'H25 Premium Stay is a boys-only hostel with spacious rooms, parking facilities, and 24/7 security.',desc2:'Located near Chintamani Park, 1.2 km from campus. Peaceful residential area.'},
+      {id:3,title:'Shivsuman Boys Hostel PG',location:'Loni Kalbhor, Pune',meta:'Kadamwak Wasti · 2.5 km',price:'₹7,500',priceShort:'₹7.5k',deposit:'₹15,000',tier:'low',beds:'1 RK',baths:'Shared',sqft:'250 sqft',floor:'Ground Floor',furnished:'Basic',type:'Hostel',img:'assets/listings/img2.jpeg',fb:'assets/listings/new4.jpeg',tags:['Hostel','1 RK'],lat:18.4680,lng:73.9780,amenities:['parking'],desc1:'Shivsuman is a budget-friendly boys hostel with basic amenities. Great option for cost-conscious students.',desc2:'Located in Kadamwak Wasti, 2.5 km from campus. Affordable area with growing infrastructure.'},
+      {id:4,title:'Luxury Girls & Boys Hostel PG',location:'Loni Kalbhor, Pune',meta:'Loni Station · 0.5 km',price:'₹11,000',priceShort:'₹11k',deposit:'₹22,000',tier:'med',beds:'2 BHK',baths:'2 Bath',sqft:'800 sqft',floor:'1st Floor',furnished:'Fully Furnished',type:'Hostel',img:'assets/listings/img4.jpeg',fb:'assets/listings/new5.jpeg',tags:['Hostel','2 BHK'],lat:18.4480,lng:73.9950,amenities:['wifi','meals','ac'],desc1:'Premium hostel for both girls and boys with AC rooms, home-cooked meals, and modern interiors.',desc2:'Steps away from Loni Station, only 0.5 km from campus. The most convenient location for students.'},
+      {id:5,title:'Everest Hills PG',location:'Loni Kalbhor, Pune',meta:'Raywadi Road · 3.0 km',price:'₹8,500',priceShort:'₹8.5k',deposit:'₹17,000',tier:'low',beds:'1 RK',baths:'Shared',sqft:'280 sqft',floor:'1st Floor',furnished:'Furnished',type:'PG',img:'assets/listings/54.jpeg',fb:'assets/listings/new6.jpeg',tags:['PG','1 RK'],lat:18.4720,lng:73.9700,amenities:['wifi','parking'],desc1:'Everest Hills PG offers well-maintained shared rooms with Wi-Fi and two-wheeler parking.',desc2:'Located on Raywadi Road, 3 km from campus. Quiet surroundings ideal for focused study.'},
+      {id:6,title:'The ARK Boys Hostel',location:'Loni Kalbhor, Pune',meta:'Rahinj Nagar · 1.8 km',price:'₹9,500',priceShort:'₹9.5k',deposit:'₹19,000',tier:'low',beds:'1 BHK',baths:'1 Bath',sqft:'400 sqft',floor:'2nd Floor',furnished:'Furnished',type:'Hostel',img:'assets/listings/img5.jpeg',fb:'assets/listings/new7.jpeg',tags:['Hostel','1 BHK'],lat:18.4600,lng:73.9900,amenities:['wifi'],desc1:'The ARK is a boys-only hostel with attached bathrooms and reliable Wi-Fi for online classes.',desc2:'Rahinj Nagar location, 1.8 km from Loni Kalbhor. Safe neighborhood with good connectivity.'},
+      {id:7,title:'Shree Living Hostels PG',location:'Loni Kalbhor, Pune',meta:'MIT College Rd · 0.2 km',price:'₹9,500',priceShort:'₹9.5k',deposit:'₹19,000',tier:'low',beds:'1 BHK',baths:'1 Bath',sqft:'420 sqft',floor:'1st Floor',furnished:'Furnished',type:'PG',img:'assets/listings/img6.jpeg',fb:'assets/listings/new8.jpeg',tags:['PG','1 BHK'],lat:18.4530,lng:73.9870,amenities:['wifi','meals'],desc1:'Shree Living is the closest PG to MIT College with daily meals and high-speed internet included.',desc2:'Just 200 meters from MIT College Road. Walk to campus in under 3 minutes.'},
+      {id:8,title:'Chintamani Living PG',location:'Loni Kalbhor, Pune',meta:'MIT College Rd · 0.3 km',price:'₹10,500',priceShort:'₹10.5k',deposit:'₹21,000',tier:'med',beds:'1 BHK',baths:'1 Bath',sqft:'500 sqft',floor:'3rd Floor',furnished:'Fully Furnished',type:'PG',img:'assets/listings/img7.jpeg',fb:'assets/listings/new9.jpeg',tags:['PG','1 BHK'],lat:18.4520,lng:73.9860,amenities:['wifi','meals'],desc1:'Chintamani Living offers a co-living experience with modern amenities and a vibrant student community.',desc2:'300 meters from MIT College on the main road. Easy access to all local services.'},
+      {id:9,title:'Anuja 2 Boys Hostel',location:'Loni Kalbhor, Pune',meta:'Kadamwak Wasti · 2.0 km',price:'₹7,500',priceShort:'₹7.5k',deposit:'₹15,000',tier:'low',beds:'1 RK',baths:'Shared',sqft:'240 sqft',floor:'Ground Floor',furnished:'Basic',type:'Hostel',img:'assets/listings/img8.jpeg',fb:'assets/listings/new10.jpeg',tags:['Hostel','1 RK'],lat:18.4650,lng:73.9800,amenities:['parking'],desc1:'Anuja 2 is a budget boys hostel with basic furnishing and parking facilities.',desc2:'Located in Kadamwak Wasti, 2 km from campus. Most affordable option in the area.'},
     ];
 
     // ═══════════════════════════════════════════════════
@@ -383,6 +382,15 @@
       const fbSrc=prop.fb;
       document.getElementById('mainImg').src=mainSrc;
       document.getElementById('mainImg').onerror=function(){this.src=fbSrc;};
+      
+      // Setup dynamic gallery images from available assets
+      const s1 = prop.fb;
+      
+      document.getElementById('sideImg1').src = s1;
+
+      // Update global gallery array
+      galleryItems = [mainSrc, s1];
+      document.getElementById('fsTotalImages').textContent = galleryItems.length;
 
       // Google Maps direction links
       const gUrl=`https://www.google.com/maps/dir/?api=1&destination=${prop.lat},${prop.lng}`;
@@ -400,23 +408,22 @@
       // Similar listings
       const others=allProps.filter(p=>p.id!==prop.id).slice(0,3);
       document.getElementById('pdSimilar').innerHTML=others.map(p=>`
-        <div class="pp-property-card" style="transform:none;box-shadow:0 8px 24px rgba(0,0,0,.15);">
-          <div class="pp-prop-img">
-            <img src="${p.img}" onerror="this.src='${p.fb}'" alt="${p.title}" loading="lazy">
-            <div class="pp-prop-img-overlay">
-              <a href="property-detail.html?id=${p.id}" class="pp-view-btn">View Listing <i class="fas fa-arrow-right"></i></a>
-            </div>
+        <a href="property-detail.html?id=${p.id}" style="text-decoration:none;display:block;background:var(--color-surface,#16161f);border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;transition:all .3s ease;">
+          <div style="position:relative;overflow:hidden;">
+            <img src="${p.img}" onerror="this.src='${p.fb}'" alt="${p.title}" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;transition:transform .4s ease;">
+            <span style="position:absolute;top:10px;left:10px;background:rgba(201,168,76,.9);color:#0a0a0f;font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:20px;">${p.type}</span>
           </div>
-          <div class="pp-prop-body">
-            <div class="pp-prop-price">${p.priceShort} <span>/month</span></div>
-            <div class="pp-prop-location"><i class="fas fa-location-dot"></i> ${p.location}</div>
-            <div class="pp-prop-details">
+          <div style="padding:16px;">
+            <div style="font-size:1.05rem;font-weight:800;color:#eaeaf0;margin-bottom:4px;">${p.priceShort} <span style="font-size:.78rem;font-weight:400;color:#5a5a72;">/month</span></div>
+            <div style="font-size:.88rem;font-weight:600;color:#eaeaf0;margin-bottom:6px;">${p.title}</div>
+            <div style="font-size:.78rem;color:#5a5a72;display:flex;align-items:center;gap:4px;margin-bottom:10px;"><i class="fas fa-location-dot" style="font-size:.68rem;"></i> ${p.location}</div>
+            <div style="display:flex;gap:12px;font-size:.75rem;color:#8b8ba0;">
               <span><i class="fas fa-bed"></i> ${p.beds}</span>
               <span><i class="fas fa-bath"></i> ${p.baths}</span>
               <span><i class="fas fa-ruler-combined"></i> ${p.sqft}</span>
             </div>
           </div>
-        </div>
+        </a>
       `).join('');
     }
 
@@ -471,6 +478,10 @@
       document.getElementById('svSuccessMsg').textContent=`Your visit to ${prop.title} is confirmed for ${formatted} at ${time}. The owner will contact you at ${phone}.`;
       svForm.style.display='none';
       svSuccess.style.display='block';
+
+      // Send WhatsApp notification to property owner
+      const waMsg=encodeURIComponent(`🏠 *New Visit Request — LivEra*\n\n📍 Property: ${prop.title}\n📅 Date: ${formatted}\n⏰ Time: ${time}\n👤 Name: ${name}\n📞 Phone: ${phone}\n📝 Notes: ${document.getElementById('svNotes').value||'None'}`);
+      setTimeout(()=>{window.open(`https://wa.me/917037261848?text=${waMsg}`,'_blank');},800);
     });
 
     // ═══════════════════════════════════════════════════
@@ -501,7 +512,7 @@
     // ═══════════════════════════════════════════════════
     // GALLERY
     // ═══════════════════════════════════════════════════
-    const galleryItems=['images/property-exterior.png','images/property-livingroom.png','images/property-kitchen.png','images/property-bedroom.png','images/property-bathroom.png'];
+    let galleryItems=['assets/images/property-exterior.png'];
     const fsOverlay=document.getElementById('fsGalleryOverlay');
     const fsImage=document.getElementById('fsGalleryImage');
     let currentImageIndex=0;

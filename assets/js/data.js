@@ -1,12 +1,12 @@
 // Centralized Data Store for LivEra Listings
 function getLivEraListings() {
-    // FORCE CLEAR for new images update
+    // FORCE CLEAR for updated image paths
     localStorage.removeItem('livEraListings');
 
     const stored = localStorage.getItem('livEraListings');
     if (stored) return JSON.parse(stored);
 
-    // Initial 10 Provided Properties Seed
+    // Initial 10 Provided Properties Seed — with real uploaded listing images
     const seed = [
         {
             id: 0,
@@ -17,14 +17,15 @@ function getLivEraListings() {
             views: 124,
             inqs: 5,
             tier: 'low',
-            img: 'listings/dx.jpeg',
-            fb: 'images/room-1.png',
+            img: 'assets/listings/dx.jpeg',
+            fb: 'assets/listings/new1.jpeg',
             meta: 'Pathare Wasti · 1.5 km',
             lat: 18.4620,
             lng: 73.9885,
             tags: ['PG', '1 RK'],
             amenities: 'wifi,meals',
-            beds: '1 RK · Shared'
+            beds: '1 RK · Shared',
+            price: '₹8,500'
         },
         {
             id: 1,
@@ -35,14 +36,15 @@ function getLivEraListings() {
             views: 310,
             inqs: 12,
             tier: 'med',
-            img: 'listings/img1.jpeg',
-            fb: 'listings/img3.jpeg',
+            img: 'assets/listings/img1.jpeg',
+            fb: 'assets/listings/new2.jpeg',
             meta: 'Malimala Rd · 0.8 km',
             lat: 18.4512,
             lng: 73.9910,
             tags: ['PG', '1 BHK'],
             amenities: 'wifi,meals,laundry',
-            beds: '1 BHK · Attached'
+            beds: '1 BHK · Attached',
+            price: '₹10,500'
         },
         {
             id: 2,
@@ -53,14 +55,15 @@ function getLivEraListings() {
             views: 184,
             inqs: 8,
             tier: 'low',
-            img: 'listings/jhb.jpeg',
-            fb: 'images/room-2.png',
+            img: 'assets/listings/jhb.jpeg',
+            fb: 'assets/listings/new3.jpeg',
             meta: 'Chintamani Park · 1.2 km',
             lat: 18.4550,
             lng: 73.9850,
             tags: ['Hostel', '1 BHK'],
             amenities: 'wifi,parking',
-            beds: '1 BHK · Boys Only'
+            beds: '1 BHK · Boys Only',
+            price: '₹9,500'
         },
         {
             id: 3,
@@ -71,14 +74,15 @@ function getLivEraListings() {
             views: 340,
             inqs: 15,
             tier: 'low',
-            img: 'listings/img2.jpeg',
-            fb: 'images/room-3.png',
+            img: 'assets/listings/img2.jpeg',
+            fb: 'assets/listings/new4.jpeg',
             meta: 'Kadamwak Wasti · 2.5 km',
             lat: 18.4680,
             lng: 73.9780,
             tags: ['Hostel', '1 RK'],
             amenities: 'parking',
-            beds: '1 RK · Budget'
+            beds: '1 RK · Budget',
+            price: '₹7,500'
         },
         {
             id: 4,
@@ -89,14 +93,15 @@ function getLivEraListings() {
             views: 450,
             inqs: 22,
             tier: 'med',
-            img: 'listings/img4.jpeg',
-            fb: 'images/room-4.png',
+            img: 'assets/listings/img4.jpeg',
+            fb: 'assets/listings/new5.jpeg',
             meta: 'Loni Station · 0.5 km',
             lat: 18.4480,
             lng: 73.9950,
             tags: ['Hostel', '2 BHK'],
             amenities: 'wifi,meals,ac',
-            beds: '2 BHK · Premium'
+            beds: '2 BHK · Premium',
+            price: '₹11,000'
         },
         {
             id: 5,
@@ -107,14 +112,15 @@ function getLivEraListings() {
             views: 90,
             inqs: 2,
             tier: 'low',
-            img: 'listings/54.jpeg',
-            fb: 'images/property-exterior.png',
+            img: 'assets/listings/54.jpeg',
+            fb: 'assets/listings/new6.jpeg',
             meta: 'Raywadi Road · 3.0 km',
             lat: 18.4720,
             lng: 73.9700,
             tags: ['PG', '1 RK'],
             amenities: 'wifi,parking',
-            beds: '1 RK · Shared'
+            beds: '1 RK · Shared',
+            price: '₹8,500'
         },
         {
             id: 6,
@@ -125,14 +131,15 @@ function getLivEraListings() {
             views: 210,
             inqs: 9,
             tier: 'low',
-            img: 'listings/img5.jpeg',
-            fb: 'images/property-bedroom.png',
+            img: 'assets/listings/img5.jpeg',
+            fb: 'assets/listings/new7.jpeg',
             meta: 'Rahinj Nagar · 1.8 km',
             lat: 18.4600,
             lng: 73.9900,
             tags: ['Hostel', '1 BHK'],
             amenities: 'wifi',
-            beds: '1 BHK · Boys Only'
+            beds: '1 BHK · Boys Only',
+            price: '₹9,500'
         },
         {
             id: 7,
@@ -143,14 +150,15 @@ function getLivEraListings() {
             views: 115,
             inqs: 4,
             tier: 'low',
-            img: 'listings/img6.jpeg',
-            fb: 'images/property-livingroom.png',
+            img: 'assets/listings/img6.jpeg',
+            fb: 'assets/listings/new8.jpeg',
             meta: 'MIT College Rd · 0.2 km',
             lat: 18.4530,
             lng: 73.9870,
             tags: ['PG', '1 BHK'],
             amenities: 'wifi,meals',
-            beds: '1 BHK · Shared'
+            beds: '1 BHK · Shared',
+            price: '₹9,500'
         },
         {
             id: 8,
@@ -161,14 +169,15 @@ function getLivEraListings() {
             views: 130,
             inqs: 6,
             tier: 'med',
-            img: 'listings/img7.jpeg',
-            fb: 'images/room-1.png',
+            img: 'assets/listings/img7.jpeg',
+            fb: 'assets/listings/new9.jpeg',
             meta: 'MIT College Rd · 0.3 km',
             lat: 18.4520,
             lng: 73.9860,
             tags: ['PG', '1 BHK'],
             amenities: 'wifi,meals',
-            beds: '1 BHK · Co-living'
+            beds: '1 BHK · Co-living',
+            price: '₹10,500'
         },
         {
             id: 9,
@@ -179,14 +188,15 @@ function getLivEraListings() {
             views: 85,
             inqs: 1,
             tier: 'low',
-            img: 'listings/img8.jpeg',
-            fb: 'images/room-2.png',
+            img: 'assets/listings/img8.jpeg',
+            fb: 'assets/listings/new10.jpeg',
             meta: 'Kadamwak Wasti · 2.0 km',
             lat: 18.4650,
             lng: 73.9800,
             tags: ['Hostel', '1 RK'],
             amenities: 'parking',
-            beds: '1 RK · Budget'
+            beds: '1 RK · Budget',
+            price: '₹7,500'
         }
     ];
 

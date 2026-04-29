@@ -200,7 +200,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);height:
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:none;align-items:flex-start;justify-content:center;backdrop-filter:blur(6px);padding:20px;overflow-y:auto;}
 .modal-overlay.show{display:flex;}
 .modal{background:var(--s);border:1px solid var(--b2);border-radius:var(--r);padding:28px;width:min(560px,96vw);position:relative;box-shadow:0 24px 64px rgba(0,0,0,.12);}
-.modal-close{position:absolute;top:14px;right:14px;background:var(--s2);border:none;border-radius:7px;width:28px;height:28px;color:var(--t2);cursor:pointer;font-size:.78rem;}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--surface-2);border:1px solid var(--border);border-radius:7px;width:32px;height:32px;color:var(--t1);cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:10;}
+.modal-close:hover{background:var(--rb);color:var(--red);border-color:var(--red);}
 .modal h3{font-size:1rem;font-weight:700;color:var(--t1);margin-bottom:20px;}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .fg-full{grid-column:1/-1;}
@@ -833,7 +834,7 @@ function submitListing(){
     inqs: 0, 
     tier, 
     img: 'assets/images/PIC.jpg', 
-    fb: 'images/room-1.png',
+    fb: 'assets/listings/new1.jpeg',
     lat: 18.4550 + (Math.random() * 0.02 - 0.01),
     lng: 73.9880 + (Math.random() * 0.02 - 0.01),
     tags: [type, 'New Listing'],

@@ -397,10 +397,10 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);height:
       <!-- Suggestions -->
       <div class="sdrop" id="sdrop">
         <div class="dlbl">Popular Nearby</div>
-        <div class="sug" onclick="selectLoc('Loni Kalbhor')"><div class="sugico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sugmain">Loni Kalbhor</div><div class="sugsub">Near Loni Kalbhor</div></div><span class="sugbadge">4 homes</span></div>
-        <div class="sug" onclick="selectLoc('Hadapsar')"><div class="sugico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sugmain">Hadapsar</div><div class="sugsub">Pune East Suburb</div></div><span class="sugbadge">8 homes</span></div>
-        <div class="sug" onclick="selectLoc('Magarpatta')"><div class="sugico"><i class="fas fa-building"></i></div><div><div class="sugmain">Magarpatta</div><div class="sugsub">IT Hub Township</div></div><span class="sugbadge">12 homes</span></div>
-        <div class="sug" onclick="selectLoc('Wagholi')"><div class="sugico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sugmain">Wagholi</div><div class="sugsub">Affordable Student Zone</div></div><span class="sugbadge">6 homes</span></div>
+        <div class="sug" onclick="selectLoc('Loni Kalbhor')"><div class="sugico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sugmain">Loni Kalbhor</div><div class="sugsub">Near Loni Kalbhor</div></div><span class="sugbadge">10 homes</span></div>
+        <div class="sug" onclick="selectLoc('Hadapsar')"><div class="sugico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sugmain">Hadapsar</div><div class="sugsub">Pune East Suburb</div></div><span class="sugbadge">Nearby</span></div>
+        <div class="sug" onclick="selectLoc('Magarpatta')"><div class="sugico"><i class="fas fa-building"></i></div><div><div class="sugmain">Magarpatta</div><div class="sugsub">IT Hub Township</div></div><span class="sugbadge">Nearby</span></div>
+        <div class="sug" onclick="selectLoc('Wagholi')"><div class="sugico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sugmain">Wagholi</div><div class="sugsub">Affordable Student Zone</div></div><span class="sugbadge">Nearby</span></div>
         <div id="dynSugs"></div>
       </div>
     </div>
@@ -536,11 +536,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);height:
     </div>
     <div class="sp-recents" id="spSearchResults">
       <div class="sp-rec-lbl">Popular Searches</div>
-      <div class="sp-rec-item" onclick="selectLoc('Loni Kalbhor')"><div class="sp-rec-ico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sp-rec-txt">Loni Kalbhor</div><div class="sp-rec-sub">Near Loni Kalbhor · 4 homes</div></div></div>
-      <div class="sp-rec-item" onclick="selectLoc('Hadapsar')"><div class="sp-rec-ico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sp-rec-txt">Hadapsar</div><div class="sp-rec-sub">East Pune · 8 homes</div></div></div>
-      <div class="sp-rec-item" onclick="selectLoc('Kharadi')"><div class="sp-rec-ico"><i class="fas fa-building"></i></div><div><div class="sp-rec-txt">Kharadi</div><div class="sp-rec-sub">IT Hub · 6 homes</div></div></div>
-      <div class="sp-rec-item" onclick="selectLoc('Wagholi')"><div class="sp-rec-ico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sp-rec-txt">Wagholi</div><div class="sp-rec-sub">Budget Zone · 12 homes</div></div></div>
-      <div class="sp-rec-item" onclick="selectLoc('Magarpatta')"><div class="sp-rec-ico"><i class="fas fa-city"></i></div><div><div class="sp-rec-txt">Magarpatta City</div><div class="sp-rec-sub">Township · 10 homes</div></div></div>
+      <div class="sp-rec-item" onclick="closePanel();selectLoc('Loni Kalbhor')"><div class="sp-rec-ico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sp-rec-txt">Loni Kalbhor</div><div class="sp-rec-sub">Near Loni Kalbhor · 10 homes</div></div></div>
+      <div class="sp-rec-item" onclick="closePanel();selectLoc('Hadapsar')"><div class="sp-rec-ico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sp-rec-txt">Hadapsar</div><div class="sp-rec-sub">East Pune</div></div></div>
+      <div class="sp-rec-item" onclick="closePanel();selectLoc('Kharadi')"><div class="sp-rec-ico"><i class="fas fa-building"></i></div><div><div class="sp-rec-txt">Kharadi</div><div class="sp-rec-sub">IT Hub</div></div></div>
+      <div class="sp-rec-item" onclick="closePanel();selectLoc('Wagholi')"><div class="sp-rec-ico"><i class="fas fa-map-marker-alt"></i></div><div><div class="sp-rec-txt">Wagholi</div><div class="sp-rec-sub">Budget Zone</div></div></div>
+      <div class="sp-rec-item" onclick="closePanel();selectLoc('Magarpatta')"><div class="sp-rec-ico"><i class="fas fa-city"></i></div><div><div class="sp-rec-txt">Magarpatta City</div><div class="sp-rec-sub">Township</div></div></div>
     </div>
   </div>
 </div>
@@ -566,38 +566,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);height:
 <div class="sp" id="panel-visits">
   <div class="sp-head"><i class="fas fa-calendar-check" style="color:var(--green);"></i><h3>Scheduled Visits</h3><button class="sp-close" onclick="closePanel()"><i class="fas fa-times"></i></button></div>
   <div class="sp-body" id="vsList">
-    <div class="vs-card vs-upcoming">
-      <div class="vs-top">
-        <div class="vs-date-box"><span class="vs-day">18</span><span class="vs-month">Mar</span></div>
-        <div><div class="vs-prop-name">Modern 3BHK Apartment</div><div class="vs-prop-loc"><i class="fas fa-map-marker-alt" style="font-size:.62rem;"></i> Loni Kalbhor</div></div>
-        <span class="vs-status vs-s-up" style="margin-left:auto;">Upcoming</span>
-      </div>
-      <div class="vs-time"><i class="fas fa-clock"></i> 10:30 AM – 11:30 AM</div>
-      <div class="vs-actions">
-        <button class="vs-btn vs-btn-primary" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=Loni+Kalbhor,+Pune', '_blank')"><i class="fas fa-map-marker-alt"></i> Get Directions</button>
-        <button class="vs-btn vs-btn-ghost" onclick="this.closest('.vs-card').classList.replace('vs-upcoming','vs-cancelled');this.closest('.vs-card').querySelector('.vs-status').className='vs-status vs-s-cancel';this.closest('.vs-card').querySelector('.vs-status').textContent='Cancelled';showToast('Visit cancelled.');">Cancel</button>
-      </div>
-    </div>
-    <div class="vs-card vs-upcoming">
-      <div class="vs-top">
-        <div class="vs-date-box"><span class="vs-day">20</span><span class="vs-month">Mar</span></div>
-        <div><div class="vs-prop-name">Premium 2BHK Flat</div><div class="vs-prop-loc"><i class="fas fa-map-marker-alt" style="font-size:.62rem;"></i> Hadapsar</div></div>
-        <span class="vs-status vs-s-up" style="margin-left:auto;">Upcoming</span>
-      </div>
-      <div class="vs-time"><i class="fas fa-clock"></i> 2:00 PM – 3:00 PM</div>
-      <div class="vs-actions">
-        <button class="vs-btn vs-btn-primary" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=Hadapsar,+Pune', '_blank')"><i class="fas fa-map-marker-alt"></i> Get Directions</button>
-        <button class="vs-btn vs-btn-ghost" onclick="this.closest('.vs-card').classList.replace('vs-upcoming','vs-cancelled');this.closest('.vs-card').querySelector('.vs-status').className='vs-status vs-s-cancel';this.closest('.vs-card').querySelector('.vs-status').textContent='Cancelled';showToast('Visit cancelled.');">Cancel</button>
-      </div>
-    </div>
-    <div class="vs-card vs-completed">
-      <div class="vs-top">
-        <div class="vs-date-box"><span class="vs-day">12</span><span class="vs-month">Mar</span></div>
-        <div><div class="vs-prop-name">Cozy Studio PG</div><div class="vs-prop-loc"><i class="fas fa-map-marker-alt" style="font-size:.62rem;"></i> Wagholi</div></div>
-        <span class="vs-status vs-s-done" style="margin-left:auto;">Completed</span>
-      </div>
-      <div class="vs-time"><i class="fas fa-clock"></i> 4:00 PM – 5:00 PM</div>
-    </div>
+    <!-- Dynamically populated from localStorage -->
   </div>
 </div>
 
@@ -782,11 +751,28 @@ function showDrop(){document.getElementById('sdrop').classList.add('show');}
 function hideDrop(){document.getElementById('sdrop').classList.remove('show');}
 function handleSearch(q){
   const dyn=document.getElementById('dynSugs');
-  if(!q){dyn.innerHTML='';return;}
+  if(!q){dyn.innerHTML='';filterBySearchText('');return;}
   const all=['Loni Kalbhor','Loni Station Area','Loni Riverside','Hadapsar','Magarpatta','Wagholi','Kharadi','Viman Nagar'];
   const m=all.filter(x=>x.toLowerCase().includes(q.toLowerCase()));
   dyn.innerHTML=m.length?`<div class="dlbl">Suggestions</div>`+m.map(s=>`<div class="sug" onclick="selectLoc('${s}')"><div class="sugico"><i class="fas fa-search"></i></div><div><div class="sugmain">${s}</div><div class="sugsub">Pune, Maharashtra</div></div></div>`).join(''):'';
   showDrop();
+  // Also filter listing cards in real-time
+  filterBySearchText(q);
+}
+function filterBySearchText(q){
+  if(!q){document.querySelectorAll('.pcard').forEach(c=>c.classList.remove('hidden'));applyFilters();return;}
+  const ql=q.toLowerCase();
+  const cards=document.querySelectorAll('.pcard');
+  let vis=0;
+  cards.forEach((c,idx)=>{
+    const p=props[idx];
+    const searchable=(p.title+' '+p.meta+' '+(p.tags||[]).join(' ')+' '+p.type+' '+p.beds).toLowerCase();
+    const show=searchable.includes(ql);
+    c.classList.toggle('hidden',!show);
+    if(markers[idx]){if(show) markers[idx].addTo(map); else map.removeLayer(markers[idx]);}
+    if(show) vis++;
+  });
+  document.getElementById('pcnt').textContent=vis+' listing'+(vis!==1?'s':'');
 }
 const locCoords={'Loni Kalbhor':[18.4545,73.9880],'Hadapsar':[18.5018,73.9348],'Kharadi':[18.5520,73.9468],'Wagholi':[18.5805,73.9765],'Magarpatta':[18.5100,73.9350],'Loni Station Area':[18.4600,73.9850],'Loni Riverside':[18.4500,73.9900],'Viman Nagar':[18.5680,73.9150]};
 function selectLoc(l){
@@ -794,6 +780,8 @@ function selectLoc(l){
   hideDrop();
   const coords=locCoords[l]||[18.4545,73.9880];
   map.flyTo(coords,14,{duration:1.5});
+  // Filter cards to show matching listings
+  filterBySearchText(l);
   showToast('📍 Showing results near '+l);
 }
 function doSearch(){selectLoc(document.getElementById('locInput').value||'Loni Kalbhor');}
@@ -1031,7 +1019,45 @@ function openPanel(e,name){
   if(name==='wishlist') renderWishlistPanel();
   if(name==='inquiries') renderInquiriesPanel();
   if(name==='profile') renderProfilePanel();
+  if(name==='visits') renderVisitsPanel();
   document.getElementById('sidebar').classList.remove('mobile-open');
+}
+
+// ── VISITS PANEL (Dynamic from localStorage) ────
+function renderVisitsPanel(){
+  const visits=JSON.parse(localStorage.getItem('visits')||'[]');
+  const box=document.getElementById('vsList');
+  if(!visits.length){
+    box.innerHTML='<div class="sp-empty"><i class="fas fa-calendar-check"></i><p>No scheduled visits yet.<br>Visit a property detail page and click "Schedule Visit" to book one.</p></div>';
+    return;
+  }
+  box.innerHTML=visits.slice().reverse().map((v,i)=>{
+    const dt=new Date(v.date+'T00:00:00');
+    const day=dt.getDate();
+    const month=dt.toLocaleString('en',{month:'short'});
+    const isUpcoming=dt>=new Date(new Date().toDateString());
+    const statusClass=v.status==='cancelled'?'vs-cancelled':(isUpcoming?'vs-upcoming':'vs-completed');
+    const statusBadge=v.status==='cancelled'?'<span class="vs-status vs-s-cancel">Cancelled</span>':(isUpcoming?'<span class="vs-status vs-s-up">Upcoming</span>':'<span class="vs-status vs-s-done">Completed</span>');
+    return `<div class="vs-card ${statusClass}">
+      <div class="vs-top">
+        <div class="vs-date-box"><span class="vs-day">${day}</span><span class="vs-month">${month}</span></div>
+        <div><div class="vs-prop-name">${v.propTitle||'Property'}</div><div class="vs-prop-loc"><i class="fas fa-map-marker-alt" style="font-size:.62rem;"></i> ${v.propLocation||'Loni Kalbhor'}</div></div>
+        ${statusBadge}
+      </div>
+      <div class="vs-time"><i class="fas fa-clock"></i> ${v.time}</div>
+      ${isUpcoming && v.status!=='cancelled'?`<div class="vs-actions">
+        <button class="vs-btn vs-btn-primary" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v.propLocation||'Loni Kalbhor, Pune')}', '_blank')"><i class="fas fa-map-marker-alt"></i> Get Directions</button>
+        <button class="vs-btn vs-btn-ghost" onclick="cancelVisit(${visits.length-1-i})">Cancel</button>
+      </div>`:''}
+    </div>`;
+  }).join('');
+}
+function cancelVisit(idx){
+  const visits=JSON.parse(localStorage.getItem('visits')||'[]');
+  if(visits[idx]) visits[idx].status='cancelled';
+  localStorage.setItem('visits',JSON.stringify(visits));
+  renderVisitsPanel();
+  showToast('Visit cancelled.');
 }
 function closePanel(){
   if(!activePanel) return;

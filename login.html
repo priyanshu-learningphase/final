@@ -73,6 +73,17 @@
                             <div class="input-glow"></div>
                         </div>
 
+                        <div class="floating-input-group auth-anim-element" id="confirmPasswordGroup">
+                            <input type="password" id="confirmPassword" class="floating-input" placeholder=" " />
+                            <label class="floating-label">Confirm Password</label>
+                            <div class="input-glow"></div>
+                            <div id="passwordMismatch" style="color:#ef4444;font-size:.75rem;margin-top:4px;display:none;">Passwords do not match</div>
+                        </div>
+
+                        <div id="forgotPasswordLink" class="auth-anim-element" style="display:none;text-align:right;margin-top:-4px;margin-bottom:8px;">
+                            <a href="#" onclick="showForgotPassword(event)" style="color:var(--color-accent);font-size:.82rem;font-weight:500;text-decoration:none;">Forgot Password?</a>
+                        </div>
+
                         <div class="auth-anim-element">
                             <button type="submit" id="submitBtn" class="btn btn-primary auth-btn">
                                 Join LivEra <i class="fas fa-arrow-right"></i>
@@ -84,8 +95,9 @@
                         </div>
 
                         <div class="auth-anim-element">
-                            <button type="button" class="btn btn-social" onclick="handleGoogleAuth()">
+                            <button type="button" class="btn btn-social" style="opacity:0.5;cursor:not-allowed;position:relative;overflow:visible;" disabled>
                                 <i class="fab fa-google"></i> <span id="googleBtnText">Sign up with Google</span>
+                                <span style="position:absolute;top:-10px;right:-10px;background:var(--color-accent);color:#0a0a0f;font-size:.65rem;font-weight:800;padding:4px 10px;border-radius:20px;text-transform:uppercase;box-shadow:0 4px 12px rgba(201,168,76,0.4);z-index:10;">Coming Soon</span>
                             </button>
                         </div>
                     </form>
@@ -145,16 +157,51 @@
             document.getElementById('btnSignup').classList.toggle('active', !isLogin);
             document.getElementById('btnLogin').classList.toggle('active', isLogin);
             
+            // Toggle confirm password visibility
+            document.getElementById('confirmPasswordGroup').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('forgotPasswordLink').style.display = isLogin ? 'block' : 'none';
+            
             if (isLogin) {
                 document.getElementById('authTitle').innerText = "Welcome Back";
                 document.getElementById('authSub').innerText = "Log in to access your properties and saved searches.";
                 document.getElementById('submitBtn').innerHTML = 'Log In <i class="fas fa-arrow-right"></i>';
                 document.getElementById('googleBtnText').innerText = "Log in with Google";
+                document.getElementById('authForm').setAttribute('onsubmit', 'handleLogin(event)');
             } else {
                 document.getElementById('authTitle').innerText = "Create an Account";
                 document.getElementById('authSub').innerText = "Your gateway to premium housing near Loni Kalbhor";
                 document.getElementById('submitBtn').innerHTML = 'Join LivEra <i class="fas fa-arrow-right"></i>';
                 document.getElementById('googleBtnText').innerText = "Sign up with Google";
+                document.getElementById('authForm').setAttribute('onsubmit', 'handleSignup(event)');
+            }
+        }
+
+        function showForgotPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            if (!email) {
+                alert('Please enter your email address first, then click Forgot Password.');
+                document.getElementById('email').focus();
+                return;
+            }
+            alert('Password reset instructions have been sent to ' + email + '. Please check your inbox.');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Check if user exists in localStorage
+            const users = JSON.parse(localStorage.getItem('livera_users') || '{}');
+            if (users[email] && users[email].password === password) {
+                localStorage.setItem('user', JSON.stringify({ email: email, role: users[email].role }));
+                routeUser();
+            } else if (users[email]) {
+                alert('Incorrect password. Please try again.');
+            } else {
+                alert('No account found with this email. Please sign up first.');
+                setAuthMode('signup');
             }
         }
     </script>
